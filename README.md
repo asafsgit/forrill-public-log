@@ -19,3 +19,27 @@ gh attestation verify v1/snapshot.json --repo asafsgit/forrill-public-log --sign
 
 Use immutable commit URLs for evidence. The public key files are test fixtures.
 Never use these keys as a production identity or trust anchor.
+
+## Public receipt
+
+The first [Rekor entry](https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4381905483)
+is preserved in genesis.sigstore.jsonl. Add --bundle genesis.sigstore.jsonl to
+the command above to verify that copy. For fully disconnected use obtain the
+[trusted root separately](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/verify-attestations-offline).
+The external TSA timestamps bytes. The public transparency log records the
+workflow attestation. Neither authority checks publisher identity or consent.
+
+## Additional streams
+
+Use logs/NETWORK/trust.json and numbered directories 000001, 000002 and so on,
+each containing snapshot.json and snapshot.tsr. Use a separate lowercase
+network name for each pair of independently pinned operator and witness keys.
+The streams workflow checks Ed25519 signatures, Merkle roots, prefix continuity,
+and Sigstore timestamps before attesting newly added snapshots. Check the
+streams.yml workflow identity when verifying these attestations. Signatures
+from two keys alone do not establish two independent operators.
+
+Only submit released digests. Git pushes are public before CI checks run.
+A failed workflow is not a verified release. Pin reviewed commits and monitor
+for alternate histories. Repository administrators control workflow code and
+can change Git history. Keep external copies of prior receipts and trust pins.

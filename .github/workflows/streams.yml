@@ -1,0 +1,41 @@
+name: Check append-only streams
+on:
+  push:
+    branches: [main]
+    paths: ['logs/**', 'continuity.mjs', '.github/workflows/streams.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reject replacement of any published evidence
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git diff --no-renames --exit-code --diff-filter=MDT "$BEFORE" HEAD -- logs/ v1/ sigstore-root.pem
+          node verify.mjs
+          node continuity.mjs
+      - name: Collect new verified snapshots
+        id: added
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git diff --no-renames --name-only --diff-filter=A "$BEFORE" HEAD -- logs/ | grep -E '^logs/[a-z][a-z0-9-]*/[0-9]{6}/snapshot.json$' > "$RUNNER_TEMP/subjects" || true
+          if test -s "$RUNNER_TEMP/subjects"; then
+            echo 'paths<<EOF' >> "$GITHUB_OUTPUT"
+            cat "$RUNNER_TEMP/subjects" >> "$GITHUB_OUTPUT"
+            echo EOF >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        if: steps.added.outputs.paths != ''
+        with:
+          subject-path: ${{ steps.added.outputs.paths }}

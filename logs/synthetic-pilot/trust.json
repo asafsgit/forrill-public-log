@@ -1,0 +1,5 @@
+{
+  "network": "synthetic-pilot",
+  "operatorPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA9y8N8sHFEdtyCZYtPDX9yK3U0ksAMoSJTMTSLubUy0w=\n-----END PUBLIC KEY-----\n",
+  "witnessPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAb3X3O1qfqSgzkyrWdDxm+m+G+CuIB7atLKzrJGoeBSI=\n-----END PUBLIC KEY-----\n"
+}

@@ -1,0 +1,5 @@
+{
+  "network": "local-demonstration",
+  "operatorPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEARVBMaA2Z9S96G+Y5m+iBJIS8xgi7yX00adLlv9E/v5g=\n-----END PUBLIC KEY-----\n",
+  "witnessPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA+iNuExW2Aj5TPjI7t8JOYgwlrfPGSmQLkYSvVTFIYis=\n-----END PUBLIC KEY-----\n"
+}

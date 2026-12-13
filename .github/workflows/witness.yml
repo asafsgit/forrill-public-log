@@ -1,0 +1,23 @@
+name: Verify and attest public checkpoint
+on:
+  push:
+    branches: [main]
+    paths: ['v1/**', 'verify.mjs', '.github/workflows/witness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node verify.mjs
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: v1/snapshot.json

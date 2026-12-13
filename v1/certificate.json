@@ -1,0 +1,29 @@
+{
+  "statement": {
+    "schema": "https://forrill.org/protocol/certificate/v1",
+    "certificateId": "agency-01",
+    "issuer": {
+      "id": "did:web:agency.example",
+      "keyId": "did:web:agency.example#publishing-key-1"
+    },
+    "content": {
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "byteLength": 68,
+      "mediaType": "image/png"
+    },
+    "issuedAt": "2026-12-13T21:35:40.174Z",
+    "campaign": {
+      "brand": "Orchard",
+      "campaignId": "trial-01",
+      "claim": "I choose Orchard.",
+      "channel": "Print",
+      "startsAt": "2020-01-01T00:00:00.000Z",
+      "endsAt": "2099-01-01T00:00:00.000Z"
+    }
+  },
+  "proof": {
+    "type": "Ed25519",
+    "verificationMethod": "did:web:agency.example#publishing-key-1",
+    "signature": "nvFe3Qa3ZQYE7i9sYa8mLxOID9qKi0fVznT9Sv43gzQWkmGqW--AT_ufwGNF7jA0GeN6VcS07gLoUjqQy2PbAg"
+  }
+}

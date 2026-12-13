@@ -1,0 +1,13 @@
+{
+  "entries": [
+    "e824b873473e57bb74ecda8c76f00203576b78952a3999a202a73f2d8f986d20"
+  ],
+  "checkpoint": {
+    "network": "local-demonstration",
+    "size": 1,
+    "root": "e072939c2e9cd7f6a877752158600fdaab82d99fdef59ebaf41783cc0776c3ba",
+    "issuedAt": "2026-12-13T21:35:40.181Z"
+  },
+  "operator": "OqD4Rt74Pf8rTQ1NdbxRoYFCcL0lvP9VTwJv-WYKu2ofSn49ifkRY6hPjdSY6b75JD8QICFGUuPw3Ht8ZTwhDQ",
+  "witness": "un6WLg7nqzDIj-NyRx-vWzYEvOfjtfm7lJssghhcm7I0bIXUgb-xOXH98Llw5pMj2LCOl0vmM_30ytiwAK5pBg"
+}

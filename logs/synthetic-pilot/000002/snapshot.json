@@ -1,0 +1,14 @@
+{
+  "entries": [
+    "e824b873473e57bb74ecda8c76f00203576b78952a3999a202a73f2d8f986d20",
+    "a94d5ffc1c582e4abc7261d250ef2d5e809a18f6c2b65ffb107f3692ead8ab6b"
+  ],
+  "checkpoint": {
+    "network": "synthetic-pilot",
+    "size": 2,
+    "root": "e838de69e9e414405472e4c5b2ea21f1123aebd21d8b373bbf39ad0502b51257",
+    "issuedAt": "2026-12-13T22:13:48.459Z"
+  },
+  "operator": "dBBcYSHVGqo5NeYYkZiGG6xxfN7ZXoRHbsGfqlCBo3jU_k0hyMZTXP--Wecw5lFGSsBVBaMUGHp-I0X2izfJBg",
+  "witness": "64S-pg_fduWVk68jsXy_GbdkGWp7XXwnRO19XeuGDfCc6qwrW_ooIwfJuIf2fbRN9dEHQATVh1CoveN8EVrfAA"
+}
